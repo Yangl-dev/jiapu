@@ -289,6 +289,16 @@ var BL={
  vid:function(p,b){if(STILL&&/[?&]pdf=/.test(location.search))return BL.img(p,['img','v_'+b[1],b[4]||b[2]]);if(STILL){var r=h('p','reel',null,p);tri(h('span',null,null,r));r.appendChild(document.createTextNode('录像：'+b[2]));return}
   var d=pic(p,'v_'+b[1],b[2]),t=h('button','play',null,d),x;d.className='vid';t.type='button';tri(h('span',null,null,t));x=h('b',null,'点一下，放录像',t);capt(p,b[2]);
   t.onclick=function(){t.disabled=true;x.textContent='正在打开';CLIP(b[1]).then(function(u){var v=h('video'),q;v.controls=true;v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');v.setAttribute('width',D.IM['v_'+b[1]][0]);v.setAttribute('height',D.IM['v_'+b[1]][1]);v.setAttribute('x5-playsinline','true');v.onerror=function(){d.textContent='';d.className='';h('p','cap','这个手机放不了这段录像。',d)};v.onplay=function(){Array.prototype.forEach.call(document.querySelectorAll('video'),function(o){if(o!==v)o.pause()})};v.src=u;d.textContent='';d.appendChild(v);q=v.play();if(q&&q.catch)q.catch(function(){})}).catch(function(){t.disabled=false;x.textContent='没打开，再点一次'})}},
+ go:function(p,b){var M=D.GO,O=M.o,J=M.j,s=svg(M.w,M.h,b[1],h('div','map',null,p)),R=function(n){return 2.6+Math.sqrt(n)*1.35};
+  function tag(t,x,y,fs,c,al){words(el('g',{stroke:'#2b3134','stroke-width':300,'stroke-linejoin':'round'},s),'h',t,x,y,fs,'#2b3134',al);words(s,'h',t,x,y,fs,c,al)}
+  M.river.forEach(function(d,i){el('path',{d:d,fill:'none',stroke:'#5c727b','stroke-width':i?2.4:4.4,'stroke-linecap':'round','stroke-linejoin':'round'},s)});el('path',{d:M.lake,fill:'#5c727b'},s);
+  M.river_name.forEach(function(q){words(s,'h',q[0],q[1],q[2],15,'#9db1b9')});
+  M.to.forEach(function(q){el('path',{d:q[7],fill:'none',stroke:GOLD,'stroke-width':1.7,opacity:.75},s)});
+  M.far.forEach(function(q){el('path',{d:q[0],fill:'none',stroke:GOLD,'stroke-width':1.7,opacity:.75},s);el('path',{d:'M7 0L-6 -6V6Z',fill:GOLD,transform:'translate('+q[6]+' '+q[7]+') rotate('+q[8].toFixed(1)+')'},s)});
+  M.to.forEach(function(q){el('circle',{cx:q[0],cy:q[1],r:R(q[2]),fill:GOLD,stroke:'#2b3134','stroke-width':1.4},s)});
+  M.to.forEach(function(q){if(q[4])tag(q[3],q[5],q[6]-9,18,'#f6f2ea',q[4])});M.far.forEach(function(q){tag(q[2],q[4],q[5],18,'#f6f2ea',q[3])});
+  el('circle',{cx:J[0],cy:J[1],r:13,fill:'#2b3134',stroke:'#fff','stroke-width':2,'stroke-dasharray':'5 4'},s);tag(b[3][0],J[0]-20,J[1]-12,23,'#fff','r');tag(b[3][1],J[0]-20,J[1]+14,17,'#f0b9c0','r');
+  el('circle',{cx:O[0],cy:O[1],r:10.5,fill:RED,stroke:'#fff','stroke-width':2.2},s);tag(b[3][2],O[0]+17,O[1]-7,23,'#fff');capt(p,b[2])},
  map:function(p,b){var M=D.MAP,s=svg(M.w,M.h,M.pt.map(function(q){return q[2]}).join('，'),h('div','map',null,p));
   el('path',{d:M.sea,fill:'#1d2225'},s);M.river.forEach(function(d,i){el('path',{d:d,fill:'none',stroke:'#5c727b','stroke-width':i<2?3.6:2,'stroke-linecap':'round','stroke-linejoin':'round'},s)});el('path',{d:M.lake,fill:'#5c727b'},s);
   M.river_name.forEach(function(q){words(s,'h',q[0],q[1],q[2],15,'#9db1b9')});
@@ -342,7 +352,7 @@ function still(q){document.body.className='pic';app.textContent='';var a=q.split
 function start(){document.title=D.HOME.title;var m=/[?&]pic=([a-z0-9.]+)/.exec(location.search);if(m)return still(m[1]);route();window.addEventListener('hashchange',route);window.addEventListener('popstate',route)}
 function images(o){for(var k in o)IMG[k]=o[k];Array.prototype.forEach.call(document.querySelectorAll('img[data-i]'),function(i){var u=IMG[i.getAttribute('data-i')];if(u&&i.src!==u)i.src=u})}
 function fail(t){app.innerHTML='';h('p','msg',t,app)}
-var q=/[?&]k=([A-Za-z0-9]+)/.exec(location.search),C=window.crypto&&(crypto.subtle||crypto.webkitSubtle),K,V={"p1.bin":"0b07d742","p2.bin":"1bc87fad","p3.bin":"579b279c","v1.bin":"4c473479","v2.bin":"7aa7f0ff","v3.bin":"f307f693","v4.bin":"a86e2738","p0.bin":"d1ca6ccf"},PK={home:'p1.bin',lai:'p2.bin',nian:'p3.bin'},GOT={};
+var q=/[?&]k=([A-Za-z0-9]+)/.exec(location.search),C=window.crypto&&(crypto.subtle||crypto.webkitSubtle),K,V={"p1.bin":"0b07d742","p2.bin":"1bc87fad","p3.bin":"579b279c","v1.bin":"4c473479","v2.bin":"7aa7f0ff","v3.bin":"f307f693","v4.bin":"a86e2738","p0.bin":"ce145fad"},PK={home:'p1.bin',lai:'p2.bin',nian:'p3.bin'},GOT={};
 function get(n){return fetch(n+'?v='+V[n]).then(function(r){if(!r.ok)throw new Error('net');return r.arrayBuffer()}).then(function(b){return C.decrypt({name:'AES-GCM',iv:new Uint8Array(b,0,12)},K,new Uint8Array(b,12))})}
 function again(){fail('网络不太好，没有打开。');var b=h('button','big','再试一次',app);b.type='button';b.onclick=function(){location.reload()}}
 function pack(k){return GOT[k]||(GOT[k]=get(PK[k]).then(function(b){var n=new DataView(b).getUint32(0),x=JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,n))),o={},i;for(i in x)o[i]=URL.createObjectURL(new Blob([new Uint8Array(b,4+n+x[i][0],x[i][1])],{type:'image/jpeg'}));images(o)}).catch(function(){GOT[k]=null}))}
